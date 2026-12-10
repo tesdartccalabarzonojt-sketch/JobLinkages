@@ -33,7 +33,7 @@
  <div class="content">
   <section class="view active" id="sil">
    <div class="page-head"><div><h1>SIL Tracker</h1><p>Manage supervised industry learning activities, qualifications, dates, and learner attendance.</p></div><button class="btn" onclick="openModal()">＋ Add SIL Activity</button></div>
-   <div class="panel"><div class="panel-head"><div><h3>Upload Excel workbooks</h3><span>Import SIL activity records from .xlsx or .xls files</span></div><div class="table-tools"><button class="btn" id="workbookUploadButton" type="button">Choose Excel workbooks</button><button class="btn danger" type="button" onclick="deleteImportedWorkbookData()">Delete imported data</button></div></div><p class="muted" id="workbookStatus" role="status" aria-live="polite">Choose one or more Excel workbooks with a SIL activity sheet. Records will load automatically after upload.</p><div id="workbookPreview" class="hidden"><div class="panel-head"><h3 id="workbookPreviewTitle">Uploaded workbook contents</h3><span id="workbookPreviewSummary"></span></div><div class="notice" id="workbookSheetSummary"></div><div id="workbookPreviewTables"></div></div><p class="muted" style="font-size:11px;margin:12px 0 0">Files are read in this browser and are not uploaded to a server. Deleting imported data removes Excel-imported SIL records but keeps manually entered activities and the original file on your device.</p><input id="workbookFile" class="hidden" type="file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple></div>
+   <div class="panel" id="workbookPanel"><div class="panel-head"><div><h3>Upload Excel workbooks</h3><span>Import SIL activity records from .xlsx or .xls files</span></div><div class="table-tools"><button class="btn" id="workbookUploadButton" type="button">Choose Excel workbooks</button><button class="btn secondary" id="hideWorkbooksButton" type="button" onclick="hideWorkbooks()">Hide Workbooks</button><button class="btn secondary hidden" id="unhideWorkbooksButton" type="button" onclick="unhideWorkbooks()">Unhide Workbooks</button><button class="btn danger" type="button" onclick="deleteImportedWorkbookData()">Delete imported data</button></div></div><div id="workbookPanelBody"><p class="muted" id="workbookStatus" role="status" aria-live="polite">Choose one or more Excel workbooks with a SIL activity sheet. Records will load automatically after upload.</p><div id="workbookPreview" class="hidden"><div class="panel-head"><h3 id="workbookPreviewTitle">Uploaded workbook contents</h3><span id="workbookPreviewSummary"></span></div><div class="notice" id="workbookSheetSummary"></div><div id="workbookPreviewTables"></div></div><p class="muted" style="font-size:11px;margin:12px 0 0">Files are read in this browser and are not uploaded to a server. Deleting imported data removes Excel-imported SIL records but keeps manually entered activities and the original file on your device.</p><input id="workbookFile" class="hidden" type="file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple></div></div>
    <div class="panel table-panel"><div class="panel-head"><h3>SIL Activity Log</h3><div class="table-tools"><button class="btn secondary small" onclick="document.getElementById('silFile').click()">Import CSV</button><button class="btn secondary small" onclick="exportCsv()">Export CSV</button><input id="silFile" class="hidden" type="file" accept=".csv,text/csv"></div></div>
     <table><thead><tr><th>Company / Partner</th><th>Qualification</th><th>Date Started</th><th>Date Finished</th><th>Learners Attended</th></tr></thead><tbody id="silRows"></tbody></table><div class="empty" id="silEmpty">No SIL activities recorded yet. Add an activity or upload an Excel workbook.</div>
    </div>
@@ -190,6 +190,18 @@ function applyWorkbookImport(){
 document.getElementById('workbookUploadButton').addEventListener('click',()=>document.getElementById('workbookFile').click());
 document.getElementById('workbookFile').addEventListener('change',event=>{if(event.target.files.length)importWorkbook(event.target.files)});
 document.getElementById('silFile').addEventListener('change',e=>{if(e.target.files[0])importCsv(e.target.files[0])});
+function hideWorkbooks(){
+ document.getElementById('workbookPanelBody').classList.add('hidden');
+ document.getElementById('workbookUploadButton').classList.add('hidden');
+ document.getElementById('hideWorkbooksButton').classList.add('hidden');
+ document.getElementById('unhideWorkbooksButton').classList.remove('hidden');
+}
+function unhideWorkbooks(){
+ document.getElementById('workbookPanelBody').classList.remove('hidden');
+ document.getElementById('workbookUploadButton').classList.remove('hidden');
+ document.getElementById('hideWorkbooksButton').classList.remove('hidden');
+ document.getElementById('unhideWorkbooksButton').classList.add('hidden');
+}
 try{
  const lastWorkbookSummary=localStorage.getItem(lastWorkbookKey);
  if(lastWorkbookSummary){
