@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobLink | SIL Tracker</title>
+<style>
+:root{--navy:#14243a;--blue:#2563eb;--pale:#eff5ff;--bg:#f4f7fb;--text:#1e293b;--muted:#64748b;--line:#e2e8f0;--green:#15966a;--orange:#d97706;--red:#dc5252}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.app{display:flex;min-height:100vh}.sidebar{width:248px;background:var(--navy);color:#dbe6f5;padding:24px 16px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;gap:11px;align-items:center;padding:0 10px 28px}.logo{width:38px;height:38px;border-radius:11px;background:#2f6fed;display:grid;place-items:center;color:white;font-weight:800;font-size:19px}.brand strong{display:block;color:white;font-size:17px}.brand small{color:#9fb1c9;font-size:11px}
+.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#8296b2;padding:13px 12px 8px}.nav button{width:100%;border:0;background:none;color:#c3d0e1;text-align:left;padding:11px 12px;border-radius:9px;margin:2px 0;cursor:pointer;font-size:13px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#243b5b;color:#fff}.nav .ico{width:18px;text-align:center;font-size:15px}.sidebar-bottom{margin-top:auto;border-top:1px solid #30435c;padding:16px 10px 0;font-size:12px;color:#9fb1c9}
+.main{margin-left:248px;width:calc(100% - 248px);min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:4}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--text)}.top-actions{display:flex;align-items:center;gap:14px}.search{border:1px solid var(--line);border-radius:9px;padding:9px 12px;width:230px;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-size:12px;font-weight:700}
+.content{padding:28px 30px 42px;max-width:1500px;margin:auto}.view{display:none}.view.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.page-head h1{font-size:24px;margin:0 0 6px}.page-head p{font-size:13px;color:var(--muted);margin:0}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-size:12px;font-weight:600;cursor:pointer}.btn:hover{filter:brightness(.95)}.btn.secondary{background:#fff;color:#334155;border:1px solid var(--line)}.btn.danger{background:#fff;color:#b42318;border:1px solid #f1b5b1}.btn.danger:hover{background:#fff5f4}.btn.small{padding:7px 10px;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:12px}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:34px;height:34px;border-radius:9px;background:var(--pale);display:grid;place-items:center;font-size:16px}.stat h2{font-size:27px;margin:12px 0 4px}.stat small{font-size:11px;color:var(--muted)}.panel{padding:19px;min-width:0;margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-head h3{font-size:14px;margin:0}.panel-head span{font-size:11px;color:var(--muted)}.grid-main{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.table-panel{overflow-x:auto}.table-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filter{border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-size:11px;background:white;color:#334155}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:#718096;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.4px;background:#f8fafc;padding:12px 10px;white-space:nowrap}td{padding:12px 10px;border-top:1px solid #edf1f5;vertical-align:middle}tr:hover td{background:#fbfdff}.pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:600;background:#edf5ff;color:#2563eb;white-space:nowrap}.pill.green{background:#e8f7f0;color:#13845d}.pill.orange{background:#fff4df;color:#ad6b0a}.pill.red{background:#fff0f0;color:#c24141}.muted{color:var(--muted)}.notice{padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:11px;line-height:1.6;margin:0 0 16px}.notice.warning{background:#fff8e8;border-color:#f6dfa7;color:#805b13}.empty{padding:26px;text-align:center;color:var(--muted);font-size:12px}.quick-list{display:grid;gap:10px}.quick-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #edf1f5;border-radius:9px}.quick-item b{font-size:12px;display:block}.quick-item small{font-size:10px;color:var(--muted)}
+.modal-backdrop{position:fixed;inset:0;background:#0f172a80;display:none;align-items:center;justify-content:center;z-index:10;padding:16px}.modal-backdrop.show{display:flex}.modal{background:white;border-radius:14px;padding:22px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0f172a33}.modal h3{margin:0 0 18px;font-size:17px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#475569;font-weight:600}.field input,.field select{padding:10px;border:1px solid var(--line);border-radius:7px;font-size:12px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.toast{position:fixed;right:24px;bottom:24px;background:#14243a;color:white;padding:12px 16px;border-radius:9px;font-size:12px;display:none;z-index:20}.hidden{display:none!important}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}}
+@media(max-width:700px){.sidebar{width:68px;padding:18px 8px}.brand{padding:0 7px 24px}.brand div:last-child,.nav-label,.nav button span:not(.ico),.sidebar-bottom{display:none}.nav button{justify-content:center;padding:12px 5px}.main{margin-left:68px;width:calc(100% - 68px)}.topbar{padding:0 15px}.content{padding:20px 14px}.search{width:145px}.page-head{flex-direction:column}.stats{gap:10px}.stat{padding:13px}.stat h2{font-size:23px}.table-panel{overflow-x:auto}table{min-width:760px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">JL</div><div><strong>JobLink</strong><small>SIL TRACKER</small></div></div>
+ <nav class="nav">
+  <div class="nav-label">Workspace</div>
+  <button class="active" data-view="sil"><span class="ico">✓</span><span>SIL Tracker</span></button>
+ </nav>
+ <div class="sidebar-bottom">TESDA RTC-CaLaBaRZon<br><span>Supervised Industry Learning</span></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb">Workspace / <b id="crumb">SIL Tracker</b></div><div class="top-actions"><input class="search" id="globalSearch" placeholder="Search SIL activities..." aria-label="Search SIL activities"><div class="avatar">JL</div></div></header>
+ <div class="content">
+  <section class="view active" id="sil">
+   <div class="page-head"><div><h1>SIL Tracker</h1><p>Manage supervised industry learning activities, qualifications, dates, and learner attendance.</p></div><button class="btn" onclick="openModal()">＋ Add SIL Activity</button></div>
+   <div class="panel"><div class="panel-head"><div><h3>Upload Excel workbooks</h3><span>Import SIL activity records from .xlsx or .xls files</span></div><div class="table-tools"><button class="btn" id="workbookUploadButton" type="button">Choose Excel workbooks</button><button class="btn danger" type="button" onclick="deleteImportedWorkbookData()">Delete imported data</button></div></div><p class="muted" id="workbookStatus" role="status" aria-live="polite">Choose one or more Excel workbooks with a SIL activity sheet. Records will load automatically after upload.</p><div id="workbookPreview" class="hidden"><div class="panel-head"><h3 id="workbookPreviewTitle">Uploaded workbook contents</h3><span id="workbookPreviewSummary"></span></div><div class="notice" id="workbookSheetSummary"></div><div id="workbookPreviewTables"></div></div><p class="muted" style="font-size:11px;margin:12px 0 0">Files are read in this browser and are not uploaded to a server. Deleting imported data removes Excel-imported SIL records but keeps manually entered activities and the original file on your device.</p><input id="workbookFile" class="hidden" type="file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple></div>
+   <div class="panel table-panel"><div class="panel-head"><h3>SIL Activity Log</h3><div class="table-tools"><button class="btn secondary small" onclick="document.getElementById('silFile').click()">Import CSV</button><button class="btn secondary small" onclick="exportCsv()">Export CSV</button><input id="silFile" class="hidden" type="file" accept=".csv,text/csv"></div></div>
+    <table><thead><tr><th>Company / Partner</th><th>Qualification</th><th>Date Started</th><th>Date Finished</th><th>Learners Attended</th></tr></thead><tbody id="silRows"></tbody></table><div class="empty" id="silEmpty">No SIL activities recorded yet. Add an activity or upload an Excel workbook.</div>
+   </div>
+   <div class="notice">Track company, qualification, dates, and learner count. Learner names are not required.</div>
+  </section>
+ </div>
+</main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><h3 id="modalTitle">Add SIL Activity</h3><form id="recordForm"><div class="form-grid" id="formFields"></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn" type="submit">Save Record</button></div></form></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const storageKeys={sil:'joblink_sil_records_v2'};
+const lastWorkbookKey='joblink_last_workbook_import_v2';
+let sil=readRecords('sil',[]),pendingWorkbook=null;
+const fieldDefinitions={
+ sil:[['Company / Partner','company','text',true],['Qualification','qualification','text',true],['Date Started','startDate','date',true],['Date Finished','finishDate','date',true],['Learners Attended','learners','number',true]]
+};
+function readRecords(type,fallback){try{const saved=localStorage.getItem(storageKeys[type]);return saved===null?fallback:JSON.parse(saved)}catch(error){console.error('Could not read saved '+type+' records.',error);return fallback}}
+function saveRecords(type,records){try{localStorage.setItem(storageKeys[type],JSON.stringify(records))}catch(error){showToast('Unable to save records in this browser.');console.error('Could not save '+type+' records.',error)}}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function fmtDate(date){if(!date)return'—';const parsed=new Date(date+'T00:00:00');return Number.isNaN(parsed.getTime())?escapeHtml(date):parsed.toLocaleDateString('en',{year:'numeric',month:'short',day:'numeric'})}
+function renderSil(){
+ const query=document.getElementById('globalSearch').value.toLowerCase();
+ const filtered=sil.filter(r=>!query||searchableRecord(r).includes(query));
+ document.getElementById('silRows').innerHTML=filtered.map(r=>`<tr><td>${escapeHtml(r.company||'')}</td><td>${escapeHtml(r.qualification||'')}</td><td>${fmtDate(r.startDate)}</td><td>${fmtDate(r.finishDate)}</td><td>${escapeHtml(r.learners??0)}</td></tr>`).join('');
+ document.getElementById('silEmpty').classList.toggle('hidden',filtered.length>0);
+}
+function renderAll(){renderSil()}
+function showView(){document.getElementById('globalSearch').value='';renderSil()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.getElementById('globalSearch').addEventListener('input',renderSil);
+function openModal(){document.getElementById('formFields').innerHTML=fieldDefinitions.sil.map(([label,name,inputType,required])=>`<div class="field ${name==='address'||name==='sector'?'full':''}"><label for="field-${name}">${label}</label><input id="field-${name}" name="${name}" type="${inputType}" ${required?'required':''} ${inputType==='number'?'min="0" step="1"':''}></div>`).join('');document.getElementById('modalBackdrop').classList.add('show')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show')}
+document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.getElementById('recordForm').addEventListener('submit',e=>{e.preventDefault();const record=Object.fromEntries(new FormData(e.target));record._importSource='manual';record.learners=Number(record.learners);sil.unshift(record);saveRecords('sil',sil);e.target.reset();closeModal();renderSil();showToast('SIL activity saved.')});
+function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.style.display='block';clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.style.display='none',2800)}
+function searchableRecord(record){return Object.entries(record).filter(([key])=>key!=='_importSource').map(([,value])=>value).join(' ').toLowerCase()}
+function migrateLegacyWorkbookRecords(){
+ try{
+  const summary=localStorage.getItem(lastWorkbookKey);if(!summary)return;
+  const match=summary.match(/(\d+)\s+SIL\b/i);if(!match)return;
+  const count=Math.min(Number(match[1]),sil.length),firstImported=sil.length-count;
+  if(count<=0)return;
+  let changed=false;
+  const migrated=sil.map((record,index)=>{if(record._importSource||index<firstImported)return record;changed=true;return Object.assign({},record,{_importSource:'excel'})});
+  if(changed){sil=migrated;saveRecords('sil',migrated)}
+ }catch(error){console.error('Could not identify older Excel-imported records.',error)}
+}
+function deleteImportedWorkbookData(){
+ const remaining=sil.filter(record=>record._importSource!=='excel'),total=sil.length-remaining.length;
+ let hasWorkbookSummary=false;try{hasWorkbookSummary=Boolean(localStorage.getItem(lastWorkbookKey))}catch(error){showToast('Could not access saved workbook details.');console.error('Could not read workbook import details.',error);return}
+ if(!total&&!hasWorkbookSummary){showToast('No Excel-imported records to delete.');return}
+ const confirmation=total?'Delete '+total+' Excel-imported record'+(total===1?'':'s')+'? Manually added records will be kept. The Excel file on your device will not be deleted.':'Clear the uploaded workbook details? Manually added records will be kept.';
+ if(!window.confirm(confirmation))return;
+ let previous;
+ try{
+  previous={sil:localStorage.getItem(storageKeys.sil),summary:localStorage.getItem(lastWorkbookKey)};
+  localStorage.setItem(storageKeys.sil,JSON.stringify(remaining));
+  localStorage.removeItem(lastWorkbookKey);
+ }catch(error){
+  if(previous)try{if(previous.sil===null)localStorage.removeItem(storageKeys.sil);else localStorage.setItem(storageKeys.sil,previous.sil);if(previous.summary===null)localStorage.removeItem(lastWorkbookKey);else localStorage.setItem(lastWorkbookKey,previous.summary)}catch(restoreError){console.error('Could not restore records after a failed deletion.',restoreError)}
+  showToast('Could not delete imported records from this browser.');console.error('Could not delete Excel-imported records.',error);return;
+ }
+ sil=remaining;pendingWorkbook=null;
+ document.getElementById('workbookPreview').classList.add('hidden');
+ document.getElementById('workbookStatus').textContent='Excel-imported SIL records deleted. Choose a workbook to load records again.';
+ renderSil();showToast(total?total+' Excel-imported SIL record'+(total===1?'':'s')+' deleted.':'Uploaded workbook details cleared.');
+}
+function csvCell(value){const text=String(value??'');return'"'+text.replace(/"/g,'""')+'"'}
+function exportCsv(){const cols=['company','qualification','startDate','finishDate','learners'],header=['Company Name','Qualification','Date Started','Date Finished','No. Of Learners Attended'];const csv=[header.map(csvCell).join(','),...sil.map(record=>cols.map(key=>csvCell(record[key])).join(','))].join('\r\n');const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));link.download='joblink-sil-activities.csv';link.click();URL.revokeObjectURL(link.href)}
+function parseCsv(text){const rows=[];let row=[],cell='',quoted=false;for(let i=0;i<text.length;i++){const ch=text[i];if(quoted){if(ch==='"'&&text[i+1]==='"'){cell+='"';i++}else if(ch==='"')quoted=false;else cell+=ch}else if(ch==='"')quoted=true;else if(ch===','){row.push(cell);cell=''}else if(ch==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell=''}else cell+=ch}if(cell||row.length){row.push(cell.replace(/\r$/,''));rows.push(row)}if(quoted)throw new Error('CSV contains an unmatched quote.');return rows}
+function keyHeader(value){return value.toLowerCase().replace(/[^a-z0-9]/g,'')}
+function findCell(row,headers,possible){for(const key of possible){const i=headers.findIndex(h=>h===keyHeader(key));if(i>=0){const value=row[i];return typeof value==='string'?value.trim():(value??'')}}return''}
+function importCsv(file){const reader=new FileReader();reader.onload=()=>{try{const parsed=parseCsv(String(reader.result||''));if(parsed.length<2)throw new Error('The selected CSV has no data rows.');const headers=parsed[0].map(keyHeader);let added=0;for(const row of parsed.slice(1)){if(!row.some(value=>value.trim()))continue;const company=findCell(row,headers,['COMPANY NAME','COMPANY','COMPANY / PARTNER']);if(!company)continue;const learners=findCell(row,headers,['NO OF LEARNERS ATTENDED','NO OF LEANEERS ATTENDED','NO OF LEARNEERS ATTENDED','NUMBER OF LEARNERS ATTENDED','NO OF LEARNERS']);sil.push({company,qualification:findCell(row,headers,['QUALIFICATION']),startDate:normalizeDate(findCell(row,headers,['DATE STARTED'])),finishDate:normalizeDate(findCell(row,headers,['DATE FINISHED'])),learners:Number(learners)||0,_importSource:'csv'});added++}if(!added)throw new Error('No usable rows found. Check that the CSV includes the expected column headers.');saveRecords('sil',sil);renderSil();showToast(added+' SIL rows imported.')}catch(error){showToast('Import failed: '+error.message);console.error(error)}finally{document.getElementById('silFile').value=''}};reader.onerror=()=>showToast('Could not read the selected file.');reader.readAsText(file)}
+function normalizeDate(value){if(value===null||value===undefined||value==='')return'';if(value instanceof Date&&!Number.isNaN(value.getTime()))return[value.getFullYear(),String(value.getMonth()+1).padStart(2,'0'),String(value.getDate()).padStart(2,'0')].join('-');if(typeof value==='number'&&Number.isFinite(value)){if(value>=1900&&value<=2100)return String(value);if(value<10000||value>100000)return String(value);const date=new Date(Date.UTC(1899,11,30)+Math.floor(value)*86400000);return date.toISOString().slice(0,10)}const text=String(value).trim();if(!text)return'';if(/^\d{4}-\d{2}-\d{2}$/.test(text))return text;const parsed=new Date(text);if(Number.isNaN(parsed.getTime()))return text;return[parsed.getFullYear(),String(parsed.getMonth()+1).padStart(2,'0'),String(parsed.getDate()).padStart(2,'0')].join('-')}
+function workbookHeaderType(headers){const hasCompany=['COMPANY NAME','COMPANY','COMPANY / PARTNER'].some(name=>headers.includes(keyHeader(name)));const hasSil=['QUALIFICATION','DATE STARTED','DATE FINISHED','NO OF LEARNERS ATTENDED','NO OF LEANEERS ATTENDED','NO OF LEARNEERS ATTENDED','NUMBER OF LEARNERS ATTENDED'].some(name=>headers.includes(keyHeader(name)));return hasCompany&&hasSil?'sil':''}
+function mapWorkbookSil(row,headers){const company=findCell(row,headers,['COMPANY NAME','COMPANY','COMPANY / PARTNER']);if(!company)return null;const learners=findCell(row,headers,['NO OF LEARNERS ATTENDED','NO OF LEANEERS ATTENDED','NO OF LEARNEERS ATTENDED','NUMBER OF LEARNERS ATTENDED','NO OF LEARNERS']);return{company,qualification:findCell(row,headers,['QUALIFICATION']),startDate:normalizeDate(findCell(row,headers,['DATE STARTED'])),finishDate:normalizeDate(findCell(row,headers,['DATE FINISHED'])),learners:Number(learners)||0,_importSource:'excel'}}
+function loadXlsxLibrary(){if(window.XLSX)return Promise.resolve(window.XLSX);return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';script.onload=()=>window.XLSX?resolve(window.XLSX):reject(new Error('Excel reader did not initialize.'));script.onerror=()=>reject(new Error('Could not load the Excel reader. Check your internet connection, then try again.'));document.head.appendChild(script)})}
+function renderWorkbookPreview(data){
+ const {imported,sheets,fileNames}=data;
+ const total=imported.length;
+ document.getElementById('workbookPreviewTitle').textContent=fileNames.join(', ');
+ document.getElementById('workbookPreviewSummary').textContent=total+' records found';
+ document.getElementById('workbookSheetSummary').textContent='Detected SIL sheets: '+sheets.map(sheet=>sheet.fileName+' / '+sheet.name+' ('+sheet.rows+' rows)').join('; ')+(total===0?'. No activity rows were found; importing will replace only prior Excel-imported SIL records. Manually entered activities will be kept.':'.');
+ const rows=imported.slice(0,10);
+ document.getElementById('workbookPreviewTables').innerHTML='<div class="table-panel"><h4>SIL activities ('+imported.length+')</h4><table><thead><tr><th>Company</th><th>Qualification</th><th>Date started</th><th>Date finished</th><th>Learners</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+escapeHtml(r.company)+'</td><td>'+escapeHtml(r.qualification||'—')+'</td><td>'+fmtDate(r.startDate)+'</td><td>'+fmtDate(r.finishDate)+'</td><td>'+escapeHtml(r.learners)+'</td></tr>').join('')+'</tbody></table>'+(imported.length>10?'<p class="muted">Showing the first 10 of '+imported.length+' SIL records.</p>':'')+(rows.length?'':'<p class="empty">No SIL activity rows in this workbook.</p>')+'</div>';
+ document.getElementById('workbookPreview').classList.remove('hidden');
+}
+async function importWorkbook(fileList){
+ const files=Array.from(fileList);
+ if(!files.length)return;
+ const fileNames=files.map(file=>file.name);
+ const status=document.getElementById('workbookStatus');
+ pendingWorkbook=null;
+ document.getElementById('workbookPreview').classList.add('hidden');
+ status.textContent='Reading '+fileNames.join(', ')+'…';
+ try{
+  const XLSX=await loadXlsxLibrary();
+  const imported=[],sheets=[];
+  for(const file of files){
+   status.textContent='Reading '+file.name+'…';
+   const workbook=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});
+   for(const sheetName of workbook.SheetNames){
+    const sheet=workbook.Sheets[sheetName],rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',raw:true,blankrows:false});
+    for(let headerRow=0;headerRow<Math.min(rows.length,10);headerRow++){
+     const headers=(rows[headerRow]||[]).map(value=>keyHeader(String(value??'')));
+     if(workbookHeaderType(headers)!=='sil')continue;
+     let sheetRecordCount=0;
+     for(const row of rows.slice(headerRow+1)){
+      if(!row.some(value=>String(value??'').trim()))continue;
+      const record=mapWorkbookSil(row,headers);
+      if(!record)continue;
+      sheetRecordCount++;
+      imported.push(record);
+     }
+     sheets.push({fileName:file.name,name:sheetName,rows:sheetRecordCount});
+     break;
+    }
+   }
+  }
+  if(!sheets.length)throw new Error('No supported SIL sheet headers were found.');
+  pendingWorkbook={fileNames,imported,sheets};
+  renderWorkbookPreview(pendingWorkbook);
+  const message='Loaded '+fileNames.length+' workbook'+(fileNames.length===1?'':'s')+': '+imported.length+' SIL records found.';
+  status.textContent=message;
+  applyWorkbookImport();
+ }catch(error){
+  const message='Preview failed — '+fileNames.join(', ')+': '+error.message;
+  status.textContent=message;
+  showToast('Excel preview failed: '+error.message);console.error('Could not preview Excel workbook.',error);
+ }finally{document.getElementById('workbookFile').value=''}
+}
+function applyWorkbookImport(){
+ if(!pendingWorkbook)return;
+ const {fileNames,imported}=pendingWorkbook,records=sil.filter(record=>record._importSource!=='excel').concat(imported),previous={sil:localStorage.getItem(storageKeys.sil),summary:localStorage.getItem(lastWorkbookKey)};
+ const summary='Imported '+fileNames.join(', ')+' — '+imported.length+' SIL records. Loaded '+new Date().toLocaleString()+'.';
+ try{
+  localStorage.setItem(storageKeys.sil,JSON.stringify(records));
+  localStorage.setItem(lastWorkbookKey,summary);
+ }catch(error){
+  try{if(previous.sil===null)localStorage.removeItem(storageKeys.sil);else localStorage.setItem(storageKeys.sil,previous.sil);if(previous.summary===null)localStorage.removeItem(lastWorkbookKey);else localStorage.setItem(lastWorkbookKey,previous.summary)}
+  catch(restoreError){console.error('Could not restore records after a failed workbook import.',restoreError)}
+  const message='Import failed — '+fileNames.join(', ')+': Could not save SIL records in this browser. Check available storage and try again.';
+  document.getElementById('workbookStatus').textContent=message;
+  showToast('Excel import failed: '+error.message);console.error('Could not save workbook records.',error);return;
+ }
+ sil=records;
+ renderSil();
+ document.getElementById('workbookStatus').textContent=summary;
+ pendingWorkbook=null;
+ showToast('Workbook loaded: '+imported.length+' SIL records.');
+}
+document.getElementById('workbookUploadButton').addEventListener('click',()=>document.getElementById('workbookFile').click());
+document.getElementById('workbookFile').addEventListener('change',event=>{if(event.target.files.length)importWorkbook(event.target.files)});
+document.getElementById('silFile').addEventListener('change',e=>{if(e.target.files[0])importCsv(e.target.files[0])});
+try{
+ const lastWorkbookSummary=localStorage.getItem(lastWorkbookKey);
+ if(lastWorkbookSummary){
+  const silCount=lastWorkbookSummary.match(/(\d+)\s+SIL\b/i);
+  document.getElementById('workbookStatus').textContent=silCount&&Number(silCount[1])>0?'Previously imported '+silCount[1]+' SIL records. Upload a workbook to replace the Excel-imported activities.':'No SIL activity rows were found in the previous workbook. Upload a workbook containing a SIL activity sheet.';
+ }
+}catch(error){console.error('Could not read the previous workbook import summary.',error)}
+migrateLegacyWorkbookRecords();
+renderAll();
+</script>
+</body>
+</html>
